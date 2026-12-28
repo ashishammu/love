@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Bangari ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&family=Tiro+Kannada&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #ff244f;
+    --gold: #e9bd9b;
+    --black: #080407;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--black);
+    color: #fff0f3;
+    font-family: 'Noto Sans Kannada', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(ellipse, #390718, #080407 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1.2s, visibility 1.2s;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    max-width: 650px;
+    animation: appear 2s ease;
+}
+
+.small {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.big-heart {
+    font-size: 85px;
+    color: var(--red);
+    margin: 20px;
+    display: block;
+    filter: drop-shadow(0 0 25px red);
+    animation: heartbeat 1.5s infinite;
+}
+
+.script {
+    font-family: 'Tiro Kannada', serif;
+}
+
+.intro-title {
+    font-size: clamp(40px, 9vw, 75px);
+    color: #fff0f3;
+    text-shadow: 0 0 25px #ff174b;
+    margin-bottom: 22px;
+}
+
+.intro-description {
+    color: #e4bdc8;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    padding: 16px 30px;
+    background: linear-gradient(120deg, #65051d, #d40d3d);
+    border: 1px solid #ff4568;
+    color: white;
+    border-radius: 50px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 0 25px #c000393d;
+    transition: .4s;
+}
+
+.primary-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 35px #ff174b80;
+}
+
+#main {
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+#main.show {
+    display: block;
+    opacity: 1;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #ff345d;
+    animation: floatUp linear forwards;
+    text-shadow: 0 0 12px red;
+}
+
+nav {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.logo {
+    font-family: 'Tiro Kannada', serif;
+    color: #ff5474;
+    font-size: 22px;
+}
+
+.nav-text {
+    font-size: 10px;
+    color: #d3a8b4;
+    letter-spacing: 2px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 130px 22px 80px;
+    background: radial-gradient(ellipse, #4b081c, #080407 75%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ff315522;
+    border-radius: 50%;
+    width: 550px;
+    height: 550px;
+    animation: rotate 30s linear infinite;
+}
+
+.hero::after {
+    width: 750px;
+    height: 750px;
+    animation-direction: reverse;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(65px, 13vw, 125px);
+    font-weight: 400;
+    color: #fff0f3;
+    text-shadow: 0 0 30px #ff174b99;
+}
+
+.hero-subtitle {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(18px, 4vw, 27px);
+    color: #e8c6ce;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.hero-heart {
+    font-size: 38px;
+    color: #ff315b;
+    margin: 35px;
+    animation: heartbeat 1.4s infinite;
+    text-shadow: 0 0 25px red;
+}
+
+.scroll-hint {
+    color: #bd8e99;
+    font-size: 11px;
+    margin-top: 65px;
+}
+
+section {
+    padding: 105px 22px;
+    position: relative;
+    z-index: 3;
+}
+
+.section-inner {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.section-label {
+    color: #e5adbb;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(37px, 8vw, 68px);
+    color: #ff5475;
+    font-weight: 400;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.love-section {
+    background: linear-gradient(180deg, #080407, #19050d, #080407);
+}
+
+.love-card {
+    padding: 45px clamp(22px, 6vw, 65px);
+    background: linear-gradient(140deg, #230813, #10050b);
+    border: 1px solid #a8274b55;
+    box-shadow: 0 0 65px #a8003018;
+    line-height: 2.3;
+}
+
+.love-text {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(17px, 3.5vw, 23px);
+    color: #ead7db;
+    line-height: 2.3;
+}
+
+.love-text span { color: #ff7c98; }
+
+.divider {
+    width: 75px;
+    height: 1px;
+    background: #ff4569;
+    margin: 35px auto;
+}
+
+.quote-section {
+    background: radial-gradient(ellipse, #36091a, #0a0508 75%);
+}
+
+.quote {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(22px, 5vw, 37px);
+    line-height: 2.2;
+    color: #f3d9df;
+}
+
+.quote strong { color: #ff6788; }
+
+.reasons { background: #0b0609; }
+
+.reason-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.reason {
+    padding: 32px 18px;
+    border: 1px solid #79203a66;
+    background: #1a0810;
+    transition: .4s;
+}
+
+.reason:hover {
+    transform: translateY(-7px);
+    border-color: #ff5475;
+    box-shadow: 0 0 30px #ff174b22;
+}
+
+.reason-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.reason h3 {
+    font-family: 'Tiro Kannada', serif;
+    font-size: 23px;
+    color: #ff8da4;
+    margin-bottom: 12px;
+}
+
+.reason p {
+    font-size: 14px;
+    line-height: 2;
+    color: #c8adb4;
+}
+
+.promise-section {
+    background: linear-gradient(180deg, #19050d, #080407);
+}
+
+.promise {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(19px, 4vw, 29px);
+    line-height: 2.5;
+    color: #ead3da;
+}
+
+.promise span { color: #ff6687; }
+
+.final-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse, #51091f, #080407 85%);
+    text-align: center;
+}
+
+.final-heart {
+    font-size: 100px;
+    filter: drop-shadow(0 0 25px red);
+    animation: heartbeat 1.5s infinite;
+    margin: 25px;
+}
+
+.final-text {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(19px, 4vw, 30px);
+    line-height: 2.3;
+    color: #f4dbe1;
+    margin-bottom: 35px;
+}
+
+footer {
+    padding: 35px 15px;
+    text-align: center;
+    background: #060306;
+    color: #c39aa5;
+    font-size: 13px;
+    line-height: 2.5;
+}
+
+footer span { color: #ff5475; }
+
+#surprise {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #090308f5;
+    justify-content: center;
+    align-items: center;
+    padding: 22px;
+}
+
+#surprise.active { display: flex; }
+
+.surprise-card {
+    width: min(500px, 100%);
+    text-align: center;
+    background: linear-gradient(145deg, #330a19, #12050c);
+    border: 1px solid #ff527566;
+    padding: 40px 25px;
+    box-shadow: 0 0 70px #ff174b33;
+    animation: appear .7s ease;
+}
+
+.surprise-card h2 {
+    font-family: 'Tiro Kannada', serif;
+    font-size: clamp(35px, 8vw, 52px);
+    color: #ff6688;
+    margin: 20px 0;
+}
+
+.surprise-card p {
+    font-family: 'Tiro Kannada', serif;
+    font-size: 19px;
+    line-height: 2.3;
+    color: #f4dce2;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    background: transparent;
+    border: 1px solid #ff5275;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+    nav { padding: 20px 5%; }
+    .nav-text { font-size: 8px; }
+    .reason-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- OPENING SCREEN -->
+<div id="intro">
+    <div class="intro-content">
+
+        <div class="small">ನಿನಗಾಗಿ ನಾನು ಸೃಷ್ಟಿಸಿದ ಒಂದು ಪುಟ್ಟ ಪ್ರಪಂಚ</div>
+
+        <span class="big-heart">♥</span>
+
+        <h1 class="intro-title script">ನನ್ನ ಬಂಗಾರಿ</h1>
+
+        <p class="intro-description">
+            ಕೆಲವು ಭಾವನೆಗಳನ್ನು ಪದಗಳಲ್ಲಿ ಹೇಳಲು ಸಾಧ್ಯವಿಲ್ಲ...
+            <br>
+            ಅದಕ್ಕಾಗಿಯೇ ಈ ಪುಟ್ಟ ಉಡುಗೊರೆ ನಿನಗಾಗಿ. ❤️
+        </p>
+
+        <button class="primary-btn" onclick="enterWebsite()">
+            OPEN YOUR SURPRISE ♥
+        </button>
+
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="main">
+
+<nav>
+    <div class="logo">ನನ್ನ ಬಂಗಾರಿ ♥</div>
+    <div class="nav-text">MADE WITH LOVE · JUST FOR YOU</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+
+        <div class="eyebrow">ನನ್ನ ಹೃದಯಕ್ಕೆ ಹತ್ತಿರವಾದ ಹುಡುಗಿಗಾಗಿ</div>
+
+        <h1>ಸಂಗೀತಾ</h1>
+
+        <p class="hero-subtitle">
+            ನನ್ನ ಬಂಗಾರಿ...
+            <br>
+            ನನ್ನ ನಗುವಿಗೆ ಕಾರಣ, ನನ್ನ ಮನಸ್ಸಿನ ಸುಂದರ ಭಾವನೆ.
+        </p>
+
+        <div class="hero-heart">♥</div>
+
+        <button class="primary-btn"
+        onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+            TELL YOU SOMETHING ❤️
+        </button>
+
+        <div class="scroll-hint">
+            ಕೆಳಗೆ ನೋಡು · ನಿನಗಾಗಿ ಇನ್ನಷ್ಟು ಪ್ರೀತಿ ಕಾದಿದೆ
+        </div>
+
+    </div>
+</div>
+
+<!-- LOVE LETTER -->
+<section class="love-section" id="letter">
+    <div class="section-inner">
+
+        <div class="section-label">ನನ್ನ ಹೃದಯದಿಂದ ನಿನಗೊಂದು ಪತ್ರ</div>
+
+        <h2 class="section-title">ನನ್ನ ಪ್ರೀತಿಯ ಸಂಗೀತಾ</h2>
+
+        <div class="love-card">
+            <p class="love-text">
+                ಹೇ ಬಂಗಾರಿ... ❤️
+                <br><br>
+
+                ನಿನ್ನ ಮೇಲೆ ನನಗಿರುವ ಪ್ರೀತಿಯನ್ನು
+                ಪದಗಳಲ್ಲಿ ಹೇಳಲು ಬಹುಶಃ ಎಂದಿಗೂ ಸಾಧ್ಯವಿಲ್ಲ.
+                ಆದರೂ ನನ್ನ ಮನಸ್ಸಿನಲ್ಲಿರುವ ಕೆಲವು ಮಾತುಗಳನ್ನು
+                ನಿನಗೆ ಹೇಳಬೇಕೆನಿಸುತ್ತಿದೆ.
+                <br><br>
+
+                ನೀನು ನನ್ನ ಜೀವನದಲ್ಲಿ ಬಂದ ಮೇಲೆ,
+                ಸಾಮಾನ್ಯವಾದ ಕ್ಷಣಗಳೂ ಸುಂದರವಾಗಿವೆ.
+                ನಿನ್ನ ಒಂದು ನಗು ನನ್ನ ಇಡೀ ದಿನವನ್ನು
+                ಸಂತೋಷದಿಂದ ತುಂಬಿಸಬಲ್ಲದು.
+                <br><br>
+
+                ಕೆಲವೊಮ್ಮೆ ನಿನ್ನ ಜೊತೆ ಮಾತನಾಡುವುದೇ
+                ನನಗೆ ಜಗತ್ತಿನ ಅತ್ಯಂತ ಸುಂದರವಾದ ಕ್ಷಣ.
+                ನೀನು ಹತ್ತಿರವಿದ್ದರೆ ಸಾಕು,
+                ಎಲ್ಲವೂ ಚೆನ್ನಾಗಿದೆ ಅನ್ನಿಸುವ ಭಾವನೆ.
+                <br><br>
+
+                ಒಂದು ದಿನವಾದರೂ ನಿನ್ನನ್ನು
+                ನನ್ನ ಕಣ್ಣುಗಳಿಂದ ನೀನೇ ನೋಡಿಕೊಳ್ಳುವಂತಿದ್ದರೆ,
+                ನಿನಗೆ ನೀನೆಷ್ಟು ಸುಂದರ ಮತ್ತು ವಿಶೇಷ
+                ಎಂಬುದು ಅರ್ಥವಾಗುತ್ತಿತ್ತು.
+                <br><br>
+
+                ನಾನು ಯಾವಾಗಲೂ ಪರಿಪೂರ್ಣನಾಗಿರಲಾರೆ.
+                ನನ್ನಿಂದ ತಪ್ಪುಗಳಾಗಬಹುದು.
+                ಆದರೆ ನಿನ್ನ ಮೇಲಿರುವ ನನ್ನ ಪ್ರೀತಿ
+                ಮತ್ತು ನಿನ್ನನ್ನು ಸಂತೋಷವಾಗಿಡಬೇಕೆಂಬ ಆಸೆ
+                ಯಾವಾಗಲೂ ನನ್ನ ಹೃದಯದಲ್ಲಿರುತ್ತದೆ.
+                <br><br>
+
+                <span>
+                ನೀನು ನನಗೆ ಕೇವಲ ಒಬ್ಬ ವ್ಯಕ್ತಿಯಲ್ಲ...
+                ನನ್ನ ಬದುಕಿನ ಅತ್ಯಂತ ಸುಂದರವಾದ ಭಾವನೆ.
+                </span>
+                <br><br>
+
+                ಇಂತಿ,
+                <br>
+                ನಿನ್ನನ್ನು ತುಂಬಾ ಪ್ರೀತಿಸುವ ಒಬ್ಬ ಹುಚ್ಚು ಹುಡುಗ. ❤️
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+    <div class="section-inner">
+
+        <div class="section-label">ಜಗತ್ತೇ ನನ್ನನ್ನು ಕೇಳಿದರೆ...</div>
+
+        <h2 class="section-title">ನಾನು ಆರಿಸುವುದು ನಿನ್ನನ್ನೇ</h2>
+
+        <p class="quote">
+            ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಷ್ಟೇ ಜನರಿದ್ದರೂ,
+            ಎಷ್ಟೇ ಸುಂದರವಾದ ಜಾಗಗಳಿದ್ದರೂ...
+            <br><br>
+
+            <strong>
+            ನನ್ನ ಮನಸ್ಸು ಪ್ರತಿಬಾರಿಯೂ ಹುಡುಕುವುದು
+            ನಿನ್ನನ್ನೇ, ನನ್ನ ಸಂಗೀತಾ.
+            </strong>
+
+            <br><br>
+
+            ಇವತ್ತೂ ನೀನೇ...
+            ನಾಳೆಯೂ ನೀನೇ...
+            ಪ್ರತಿಬಾರಿಯೂ ನೀನೇ. ❤️
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="color:#c7a0aa;font-size:13px;">
+            ಮತ್ತೆ ಮತ್ತೆ... ಪ್ರತಿಬಾರಿಯೂ... ನೀನೇ.
+        </p>
+
+    </div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons">
+    <div class="section-inner">
+
+        <div class="section-label">ನಿನ್ನನ್ನು ಪ್ರೀತಿಸಲು ಸಾವಿರ ಕಾರಣಗಳು</div>
+
+        <h2 class="section-title">ನೀನು ನನಗೆ ಯಾಕೆ ವಿಶೇಷ?</h2>
+
+        <div class="reason-grid">
+
+            <div class="reason">
+                <div class="reason-icon">❤️</div>
+                <h3>ನಿನ್ನ ಹೃದಯ</h3>
+                <p>ನಿನ್ನ ಒಳ್ಳೆಯತನವೇ ನಿನ್ನನ್ನು ನನಗೆ ಇನ್ನಷ್ಟು ವಿಶೇಷವಾಗಿಸುತ್ತದೆ.</p>
+            </div>
+
+            <div class="reason">
+                <div class="reason-icon">✨</div>
+                <h3>ನಿನ್ನ ನಗು</h3>
+                <p>ನಿನ್ನ ಒಂದು ನಗು ಸಾಕು, ನನ್ನ ಮನಸ್ಸು ಸಂತೋಷದಿಂದ ತುಂಬಲು.</p>
+            </div>
+
+            <div class="reason">
+                <div class="reason-icon">🌹</div>
+                <h3>ನಿನ್ನ ಇರುವಿಕೆ</h3>
+                <p>ನೀನು ಜೊತೆಯಿದ್ದರೆ ಸಾಮಾನ್ಯ ಕ್ಷಣವೂ ನೆನಪಾಗಿ ಉಳಿಯುತ್ತದೆ.</p>
+            </div>
+
+            <div class="reason">
+                <div class="reason-icon">💗</div>
+                <h3>ನೀನು ನೀನಾಗಿರುವುದೇ</h3>
+                <p>ನೀನು ಬೇರೆಯವರಂತೆ ಇರಬೇಕಿಲ್ಲ. ನೀನು ಹೇಗಿದ್ದೀಯೋ ಹಾಗೆಯೇ ನನಗೆ ಅಮೂಲ್ಯ.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise-section">
+    <div class="section-inner">
+
+        <div class="section-label">ನನ್ನ ಮನಸ್ಸಿನ ಒಂದು ಪುಟ್ಟ ಭರವಸೆ</div>
+
+        <h2 class="section-title">ನಿನಗೊಂದು ಮಾತು</h2>
+
+        <p class="promise">
+            ನಿನ್ನ ಸಂತೋಷವನ್ನು ಯಾವಾಗಲೂ ಗೌರವಿಸುತ್ತೇನೆ...
+            <br>
+
+            ನಿನ್ನ ಕನಸುಗಳಿಗೆ ಬೆಂಬಲವಾಗಿ ನಿಲ್ಲುತ್ತೇನೆ...
+            <br>
+
+            ನಿನಗೆ ನೋವಾದಾಗ ನಿನ್ನ ಮಾತು ಕೇಳುತ್ತೇನೆ...
+            <br>
+
+            ನಿನ್ನನ್ನು ಎಂದಿಗೂ ಕೀಳಾಗಿ ಕಾಣುವುದಿಲ್ಲ...
+            <br><br>
+
+            <span>
+            ನಿನ್ನ ನಗು ನನ್ನ ಪಾಲಿಗೆ ಎಷ್ಟು ಅಮೂಲ್ಯ
+            ಎಂಬುದನ್ನು ಸದಾ ನೆನಪಿಟ್ಟುಕೊಳ್ಳುತ್ತೇನೆ.
+            </span>
+
+            <br><br>
+
+            ಏಕೆಂದರೆ ನೀನು ನನ್ನ ಪಾಲಿಗೆ
+            ತುಂಬಾ ವಿಶೇಷವಾದವಳು, ಬಂಗಾರಿ. ❤️
+        </p>
+
+    </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section class="final-section">
+    <div class="section-inner">
+
+        <div class="section-label">ಕೊನೆಯದಾಗಿ ಒಂದು ಮಾತು, ನನ್ನ ಪ್ರೀತಿಯವಳೇ</div>
+
+        <h2 class="section-title">ನನ್ನ ಹೃದಯದ ರಾಣಿ</h2>
+
+        <div class="final-heart">♥</div>
+
+        <p class="final-text">
+            ಸಂಗೀತಾ...
+            <br><br>
+
+            ಈ ಇಡೀ ಬ್ರಹ್ಮಾಂಡದಲ್ಲಿ
+            ನನ್ನ ಮನಸ್ಸಿಗೆ ಅತ್ಯಂತ ಹತ್ತಿರವಾದ ಜಾಗ ಯಾವುದು ಗೊತ್ತಾ?
+            <br><br>
+
+            <strong style="color:#ff7895;">
+            ಅದು ನೀನು ಇರುವ ಜಾಗ, ನನ್ನ ಬಂಗಾರಿ.
+            </strong>
+        </p>
+
+        <button class="primary-btn" onclick="showSurprise()">
+            ONE LAST SURPRISE ♥
+        </button>
+
+        <div class="divider"></div>
+
+        <p style="font-family:'Tiro Kannada',serif;
+        font-size:30px;color:#ff6d8b;">
+            ಐ ಲವ್ ಯು ನನ್ನ ಬಂಗಾರಿ ❤️
+        </p>
+
+    </div>
+</section>
+
+<footer>
+    ನನ್ನ ಹೃದಯದ ಸಂಪೂರ್ಣ ಪ್ರೀತಿಯಿಂದ <span>♥</span>
+    <br>
+    ನನ್ನ ಸಂಗೀತಾಗಾಗಿ · ನನ್ನ ಬಂಗಾರಿಗಾಗಿ
+    <br>
+    ನೀನೇ ನನ್ನ ವಿಶೇಷ ವ್ಯಕ್ತಿ ❤️
+</footer>
+
+</div>
+
+<!-- SECRET SURPRISE POPUP -->
+<div id="surprise">
+    <div class="surprise-card">
+
+        <div style="font-size:55px;color:#ff5475;">♥</div>
+
+        <h2>ಹೇ ನನ್ನ ಬಂಗಾರಿ...</h2>
+
+        <p>
+            ಈ ಜಗತ್ತಿನಲ್ಲಿ ಎಷ್ಟೇ ಬದಲಾವಣೆಗಳಾದರೂ,
+            ನೀನು ನನಗೆ ಎಷ್ಟು ವಿಶೇಷ ಎಂಬುದು ಮಾತ್ರ
+            ಎಂದಿಗೂ ಬದಲಾಗಬಾರದು ಎಂದು ಬಯಸುತ್ತೇನೆ.
+            <br><br>
+
+            ನನ್ನ ದಿನದ ಸುಂದರವಾದ ಯೋಚನೆ ನೀನು.
+            ನನ್ನ ಮುಖದ ನಗುವಿಗೆ ಒಂದು ಸುಂದರ ಕಾರಣ ನೀನು.
+            <br><br>
+
+            ನಿನಗಾಗಿ ಈ ಪುಟ್ಟ ಪ್ರಪಂಚವನ್ನು ಮಾಡಿದ್ದೇನೆ.
+            <br><br>
+
+            <strong style="color:#ff7895;">
+            ನನ್ನ ಬಂಗಾರಿ, ನೀನು ಯಾವಾಗಲೂ ಸಂತೋಷವಾಗಿರು.
+            ನಿನ್ನನ್ನು ತುಂಬಾ ಪ್ರೀತಿಸುತ್ತೇನೆ. ❤️
+            </strong>
+        </p>
+
+        <button class="close-btn" onclick="closeSurprise()">
+            CLOSE WITH LOVE ❤️
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+function enterWebsite() {
+    document.getElementById('intro').classList.add('hide');
+    document.getElementById('main').classList.add('show');
+    startHearts();
+}
+
+function createHeart() {
+    const container = document.getElementById('particles');
+    const heart = document.createElement('div');
+
+    heart.className = 'particle';
+    heart.innerHTML = Math.random() > 0.4 ? '♥' : '✦';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (10 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (7 + Math.random() * 8) + 's';
+
+    container.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 15000);
+}
+
+let heartTimer;
+
+function startHearts() {
+    if (heartTimer) return;
+
+    for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 180);
+    }
+
+    heartTimer = setInterval(createHeart, 450);
+}
+
+function showSurprise() {
+    document.getElementById('surprise').classList.add('active');
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createHeart, i * 80);
+    }
+}
+
+function closeSurprise() {
+    document.getElementById('surprise').classList.remove('active');
+}
+
+document.getElementById('surprise').addEventListener('click', function(e) {
+    if (e.target === this) closeSurprise();
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSurprise();
+});
+
+</script>
+
+</body>
+</html>
